@@ -19,8 +19,8 @@ Once establish, the SSL connectivity is used for all TSH API, but actual endpoin
 
 |Service | Endpoint |
 |------|-------------|
-|TMG API | Pre-prod : https://api.us.cbp-st.gemalto.com/1/\nProd : https://api.us.cbp.gemalto.com/1/ |
-|TSH API (Issuer, TSP, Wallet Aux, etc) | Pre-prod : https://api.dbp-stg.thalescloud.io\nProd : https://api.dbp.thalescloud.io</br>|
+|TMG API | Pre-prod : https://api.us.cbp-st.gemalto.com/1/ <br/> Prod : https://api.us.cbp.gemalto.com/1/ |
+|TSH API (Issuer, TSP, Wallet Aux, etc) | Pre-prod : https://api.dbp-stg.thalescloud.io <br/> Prod : https://api.dbp.thalescloud.io</br>|
 
 Your customer client certificate (self-signed) must be endorsed (certificate pinning) in TSH. This endorsement is done through our TSH Portal for Issuers and manually exchanged for Merchants (see below).
 
@@ -50,3 +50,20 @@ General requirements:
 You must endorse only our Client CA, and you must not "pin" the client certificate. Our client certificate are signed by our Client CA. TSH may rotate its client certificate any time before their expiry date without notice to you.
 
 The Certificate exchange process is manage through GTO TSH portal as follow:
+![](https://github.com/blurab/memaid/blob/master/B.png)
+
+Using the credential provided by Thales integration team, you can access to the portal using the link bellow
+[Link to the portal ](https://dps.portal.gemalto.com)
+
+
+
+This table sum-up the different assets exchange through TSH portal for TLS connection setup:
+
+|Asset | Description |
+|------|-------------|
+|TSH_TLS_SERVER_CERTIFICATE_CHAIN | This is the *server* certificate chain of TSH <br/> You must **trust** it in order to establish TLS connection from your backend to TSH |
+|TSH_TLS_CLIENT_CERTIFICATE | This is the *client* certificate of TSH <br/> You must **trust** it in order to accept TLS connection from TSH to your backend |
+| TSH_INBOUND_HOST | This is the TSH host name you must use to target TSH platform <br/> This host is used in combination of the API base path to target|
+|CUSTOMER_TLS_SERVER_CERTIFICATE_CHAIN| It is provided by you <br/> This is the *server* certificate chain of your backend, the TSH use it to **trust** it in order to establish TLS connection from TSH to your Backend|
+|CUSTOMER_TLS_CLIENT_CERTIFICATE| It is provided by you <br/> This is the *client* certificate of the your backend, the TSH use it to **trust** it in order to accept TLS connection from your Backend to TSH|
+| ISSUER_HOST | This is the host name that TSH will use to target your backend <br/> This host is used in combination of the API base path to target|
