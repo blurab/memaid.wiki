@@ -19,8 +19,8 @@ Once establish, the SSL connectivity is used for all TSH API, but actual endpoin
 
 |Service | Endpoint |
 |------|-------------|
-|TMG API | Pre-prod : https://api.us.cbp-st.gemalto.com/1/</br>Prod : https://api.us.cbp.gemalto.com/1/ |
-|TSH API (Issuer, TSP, Wallet Aux, etc) | Pre-prod : https://api.dbp-stg.thalescloud.io</br>Prod : https://api.dbp.thalescloud.io</br>|
+|TMG API | Pre-prod : https://api.us.cbp-st.gemalto.com/1/\nProd : https://api.us.cbp.gemalto.com/1/ |
+|TSH API (Issuer, TSP, Wallet Aux, etc) | Pre-prod : https://api.dbp-stg.thalescloud.io\nProd : https://api.dbp.thalescloud.io</br>|
 
 Your customer client certificate (self-signed) must be endorsed (certificate pinning) in TSH. This endorsement is done through our TSH Portal for Issuers and manually exchanged for Merchants (see below).
 
