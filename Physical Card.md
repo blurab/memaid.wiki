@@ -1,59 +1,12 @@
-# Use Cases
-## Account Management
-### Consumer SignUp 
-#### User Experience
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612332884818)
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612332998305)
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612332975698)
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612333301188)
-#### Technical Flow
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612282335254)
-When card is created:
-
-    we must find a way to reference a 'profile'  for
-        Account spending limits, etc .... ,
-        debit/credit/prepaid card
-        payment scheme
-        curency
-        etc..
-    the IBAN ,do you considere it is something which is part of the core banking ?
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612282409526)
-### Main Screen Information
-#### User Experience
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612334707360)
-* Need to define how Thales must manage the balance (with current balance and forcast balance)
-* Need to define how Thales retrieve the transaction history 
-	* Would prefer to keep last X transactions on Thales side
-	* Need a request to fetch transaction from a given date range if user click on 'View More'
-### Card Control
-To Be Define 
-* how to let user controling its spending limit for online payment, in store , mobile payment, etc... 
-* Thales needs to give options to enable/disable physical card payment (card lost use case) 
-* Add screen for 'Digtial Card control': 
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612337210876)
-### Close Account
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612443235513)
-## Payment
-### eCommerce Payment - 3DSV2 - OOB unsing Thales SCA
-To Be Define
-### eCommerce Payment - 3DSV1
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612443011271)
-### Payment With a 'Token' (HCE)
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612443059342)
-## Card Digitization
-### OEM Pay - Card Digitization 
-#### Yellow Flow
-![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612443172205)
-## Physical Card
-### creation - issuance
+# creation - issuance
 ![](__s3.amazonaws.com_user-content.stoplight.io_13791_1612282943218)
-###### supported PIN formats 
+## supported PIN formats 
 The Digital Pin platform accept the following format to receive the PIN inside the webservice call for provisioning:
 - ISO-0
 - ISO-2
 
-####### ISO-0
-######## ISO-0 input data: EncryptionInformation
+### ISO-0
+#### ISO-0 input data: EncryptionInformation
 This object define the different value applicable for encryption of a pin in ISO-0 format under a KME.</br>
 **If pin is in ISO-2 format and encrypted under a KEK please do not use this object and any of the parameters inside**
 |Parameter name|Description|Type|Example|
@@ -74,7 +27,7 @@ This object define the different value applicable for encryption of a pin in ISO
 - InputKekPinCryptogram: KEK Pin encrypted under KEK and kekPinChallenge
 - PinDiversifier: The diversifier XORed to pin in ISO-0 format before encryption process (as describe in the next section: ISO-0 format)
 
-######## ISO-0 format:
+#### ISO-0 format:
 PIN clear: 1234
 String1: 041234FFFFFFFFFF<br>
 Diversifier (field: pinDiversifier=123456123456): 0000123456123456<br>
@@ -86,7 +39,7 @@ Pin block (field: pin): 29819F682F316CFC<br>
 - 1234 the PIN
 - FF… the padding to make an 8-byte long string
 
-######## ISO-0 Decyption algorithm:
+#### ISO-0 Decyption algorithm:
 inputKekChallenge = calculation [KEK challenge]<br>
 InputKekCryptogram = XOR between [KME] and [inputKekChallenge]<br>
 KEK_Dec = DES/3DES ([KME_Bis], [KEK]) (_Dec= Decipher)<br>
@@ -96,13 +49,13 @@ KC_Dec = DES/3DES ([KEK_Bis], [KC])<br>
 CPC_Dec (ISO-0) = DES/3DES ([KC_Dec], [CPC]) (Ciphered PIN code: pin given as input parameter to Pin By E-Channel)<br>
 PIN (in clear) = XOR between [CPC_Dec] and [0000 + pinDiversifier] (The diversifiant padded with 4 zeros on the left)<br>
 
-######## ISO-0 Encryption algorithm:
+#### ISO-0 Encryption algorithm:
 inputPinBlockValue = XoR (ISO-0 PIN, 0x0000 | 12 digits of PINDiversifier)<br>
 inputPinBlock = [inputPinBlockValue]inputKekPin<br>
 inputKekPinCryptogram = [inputKekPin]inputKek xor inputKekPinChallenge<br>
 inputKekCryptogram = [inputKek]KME xor inputKekChallenge<br>
 	
-####### ISO-2
+### ISO-2
 
 *Sample of a PIN formated ISO-2*:</BR>
 
@@ -125,12 +78,5 @@ The phone number is first converted to hexadecimal and padded with “0” to ma
 Then it is enciphered with the 3-DES key :</BR>
 3DES(0123456789ABCDEFFEDCBA9876543210)\[613162326A333468\] = 6DFF43409B9E1714</BR>
 
-### PIN Reminder
+# PIN Reminder
 To Be Define
-## Card / Account Product Management
-* Spending limits
-* Shipment option
-* PIN managemend definition/distribution
-* EMV Parameters
-* Scheme
-* 
