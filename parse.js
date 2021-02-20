@@ -1,15 +1,17 @@
 const fs = require('fs');
 const _ = require('lodash')
 const https = require('https')
-const out = fs.createWriteStream('out.md');
+let out //= fs.createWriteStream('out.md');
 
 function title(mess,level) {
-	let m = ''
+	/**let m = ''
 	let i
 	for(i = 0 ; i < level ; i++) m+='#'
 	m += ' ' + mess
  	console.log(mess,m);
- 	out.write(m+'\n')
+ 	out.write(m+'\n')**/
+ 	 out = fs.createWriteStream(mess+'.md');
+
 }
 
 function image(url) {
@@ -64,7 +66,7 @@ function parseChildrens(data,level) {
 	_.forEach(data, function(value, key) {
 	  title(value.title,level)
 	  parseBlocks(value.data.blocks,level	)
-	  parseChildrens(value.data.children,level+1)
+	  parseChildrens(value.data.children,level+1,value.title)
 	});
 }
 

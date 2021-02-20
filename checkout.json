@@ -348,7 +348,7 @@
                   }
                 },
                 {
-                  "title": "Card / Account Product Management",
+                  "title": "Card and Account Product Management",
                   "route": {
                     "path": "/product"
                   },
