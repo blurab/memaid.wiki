@@ -4,13 +4,18 @@ const https = require('https')
 let out //= fs.createWriteStream('out.md');
 
 function title(mess,level) {
-	/**let m = ''
-	let i
-	for(i = 0 ; i < level ; i++) m+='#'
-	m += ' ' + mess
- 	console.log(mess,m);
- 	out.write(m+'\n')**/
- 	 out = fs.createWriteStream(mess+'.md');
+	if (level <= 2){
+		out = fs.createWriteStream(mess+'.md');
+	}else{
+		let m = ''
+		let i
+		for(i = 0 ; i < level ; i++) m+='#'
+		m += ' ' + mess
+	 	console.log(mess,m);
+	 	out.write(m+'\n')
+	}
+	
+ 	 
 
 }
 
