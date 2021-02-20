@@ -18,7 +18,7 @@ function image(url) {
 }
 
 function text(data){
-	console.log(data)
+	// console.log(data)
 	out.write(data+'\n')
 }
 
@@ -32,9 +32,9 @@ function parseBlocks(blocks) {
 
 			const file = fs.createWriteStream(name);
 			image(name)
-			/*const request = https.get("https:"+value.data, function(response) {
+			const request = https.get("https:"+value.data, function(response) {
 			  response.pipe(file);
-			});*/
+			});
 		}
 		else  if (value.type==="text") {
 			text(value.data)
